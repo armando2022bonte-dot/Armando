@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Juego de Tetris clásico desarrollado con JavaScript y Canvas. Juega online gratis y desafía tus habilidades.">
+    <meta name="keywords" content="tetris, juego tetris, tetris online, juego javascript, canvas game">
+    
+    <title>Tetris Game - Proyecto Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <span class="logo-text">UI.</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                <li><a href="../about.html" class="nav-link">Sobre Mí</a></li>
+                <li><a href="../index.html#projects" class="nav-link">Proyectos</a></li>
+                <li><a href="../contact.html" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Page -->
+    <main class="project-page">
+        <!-- Project Hero -->
+        <section class="project-hero">
+            <div class="container">
+                <a href="../index.html#projects" class="back-button">
+                    ← Volver a Proyectos
+                </a>
+                
+                <h1 class="project-hero-title">
+                    Tetris <span class="gradient-text">Game</span>
+                </h1>
+                <p class="project-hero-description">
+                    Versión moderna del clásico juego de Tetris desarrollado con Canvas API y 
+                    JavaScript vanilla. Incluye sistema de puntuación, niveles y vista previa.
+                </p>
+                
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <span class="meta-icon">🎮</span>
+                        <span>Game Development</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">🎨</span>
+                        <span>Canvas API</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">⚡</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project App -->
+        <section class="project-app-container">
+            <div class="container">
+                <div class="app-wrapper">
+                    <div class="tetris-game">
+                        <!-- Game Stats -->
+                        <div class="tetris-header">
+                            <div class="tetris-stat">
+                                <div class="stat-label">Puntuación</div>
+                                <div class="stat-value" id="tetris-score">0</div>
+                            </div>
+                            <div class="tetris-stat">
+                                <div class="stat-label">Nivel</div>
+                                <div class="stat-value" id="tetris-level">1</div>
+                            </div>
+                            <div class="tetris-stat">
+                                <div class="stat-label">Líneas</div>
+                                <div class="stat-value" id="tetris-lines">0</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Game Container -->
+                        <div class="tetris-container">
+                            <!-- Game Board -->
+                            <div class="game-board-wrapper">
+                                <canvas id="tetris-canvas" class="game-canvas"></canvas>
+                                
+                                <!-- Game Over Overlay -->
+                                <div class="game-over-overlay">
+                                    <div class="game-over-text">Game Over</div>
+                                    <button class="btn btn-primary" id="restart-game">
+                                        Jugar de Nuevo
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Side Panel -->
+                            <div class="game-side-panel">
+                                <!-- Next Piece -->
+                                <div class="next-piece-container">
+                                    <div class="next-piece-title">Siguiente</div>
+                                    <canvas id="next-piece" class="next-piece-canvas" width="100" height="100"></canvas>
+                                </div>
+                                
+                                <!-- Controls -->
+                                <div class="game-controls">
+                                    <div class="controls-title">Controles</div>
+                                    <div class="control-item">
+                                        <span>Mover Izquierda</span>
+                                        <span class="control-key">←</span>
+                                    </div>
+                                    <div class="control-item">
+                                        <span>Mover Derecha</span>
+                                        <span class="control-key">→</span>
+                                    </div>
+                                    <div class="control-item">
+                                        <span>Bajar Rápido</span>
+                                        <span class="control-key">↓</span>
+                                    </div>
+                                    <div class="control-item">
+                                        <span>Rotar</span>
+                                        <span class="control-key">↑</span>
+                                    </div>
+                                    <div class="control-item">
+                                        <span>Rotar</span>
+                                        <span class="control-key">SPACE</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Game Actions -->
+                        <div class="tetris-actions">
+                            <button class="game-button game-button-primary" id="start-game">
+                                Iniciar Juego
+                            </button>
+                            <button class="game-button game-button-secondary" id="reset-game">
+                                Reiniciar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project Info -->
+                <div class="project-info" style="max-width: 800px; margin: 4rem auto 0;">
+                    <h2 style="text-align: center; margin-bottom: 2rem;">Características del Juego</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">🎯 Mecánicas Clásicas</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Todas las mecánicas del Tetris original: rotación, detección de colisiones y eliminación de líneas
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">📊 Sistema de Puntuación</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Puntuación dinámica con sistema de niveles que incrementa la velocidad
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">🎨 Vista Previa</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Visualiza la siguiente pieza para planificar tu estrategia
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">⌨️ Controles Intuitivos</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Controles con flechas del teclado para una experiencia fluida
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">🎮 Pause/Resume</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Pausa y reanuda el juego en cualquier momento
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">🌈 Diseño Moderno</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Colores vibrantes y efectos visuales con degradados
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ingeniero de Software Altagracia de Orituco. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="../js/projects/tetris-game.js"></script>
+</body>
+</html>

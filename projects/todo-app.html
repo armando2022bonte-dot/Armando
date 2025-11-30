@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplicación de gestión de tareas con almacenamiento local. Organiza tus actividades de manera eficiente.">
+    <meta name="keywords" content="todo app, gestor tareas, to do list, lista tareas, organizador">
+    
+    <title>Task Manager - Proyecto Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <span class="logo-text">UI.</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                <li><a href="../about.html" class="nav-link">Sobre Mí</a></li>
+                <li><a href="../index.html#projects" class="nav-link">Proyectos</a></li>
+                <li><a href="../contact.html" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Page -->
+    <main class="project-page">
+        <!-- Project Hero -->
+        <section class="project-hero">
+            <div class="container">
+                <a href="../index.html#projects" class="back-button">
+                    ← Volver a Proyectos
+                </a>
+                
+                <h1 class="project-hero-title">
+                    Task <span class="gradient-text">Manager</span>
+                </h1>
+                <p class="project-hero-description">
+                    Aplicación de gestión de tareas con almacenamiento local persistente. 
+                    Organiza tus actividades, filtra por estado y mantén el control de tus pendientes.
+                </p>
+                
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <span class="meta-icon">💾</span>
+                        <span>LocalStorage</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">✨</span>
+                        <span>CRUD Completo</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">🔍</span>
+                        <span>Filtros</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project App -->
+        <section class="project-app-container">
+            <div class="container">
+                <div class="app-wrapper">
+                    <div class="todo-app">
+                        <!-- Header -->
+                        <div class="todo-header">
+                            <!-- Stats -->
+                            <div class="todo-stats">
+                                <div class="todo-stat">
+                                    <div class="stat-label">Total</div>
+                                    <div class="stat-value" id="total-tasks">0</div>
+                                </div>
+                                <div class="todo-stat">
+                                    <div class="stat-label">Pendientes</div>
+                                    <div class="stat-value" id="active-tasks">0</div>
+                                </div>
+                                <div class="todo-stat">
+                                    <div class="stat-label">Completadas</div>
+                                    <div class="stat-value" id="completed-tasks">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Input Section -->
+                        <div class="todo-input-section">
+                            <form id="todo-form" class="todo-form">
+                                <input 
+                                    type="text" 
+                                    id="todo-input" 
+                                    class="todo-input" 
+                                    placeholder="¿Qué necesitas hacer hoy?"
+                                    maxlength="200"
+                                    required
+                                >
+                                <button type="submit" class="add-button">
+                                    Agregar
+                                </button>
+                            </form>
+                            
+                            <!-- Filters -->
+                            <div class="todo-filters">
+                                <button class="filter-button active" data-filter="all">
+                                    Todas
+                                </button>
+                                <button class="filter-button" data-filter="active">
+                                    Pendientes
+                                </button>
+                                <button class="filter-button" data-filter="completed">
+                                    Completadas
+                                </button>
+                                <button class="filter-button" id="clear-completed" style="margin-left: auto;">
+                                    Limpiar Completadas
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Todo List -->
+                        <div id="todo-list" class="todo-list">
+                            <!-- Items will be inserted here by JavaScript -->
+                            <div class="empty-state">
+                                <div class="empty-icon">📋</div>
+                                <div class="empty-text">No hay tareas. ¡Agrega una nueva!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project Info -->
+                <div class="project-info" style="max-width: 800px; margin: 4rem auto 0;">
+                    <h2 style="text-align: center; margin-bottom: 2rem;">Características de la Aplicación</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">💾 Persistencia de Datos</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Tus tareas se guardan automáticamente en LocalStorage
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">✏️ CRUD Completo</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Crea, lee, actualiza y elimina tareas fácilmente
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">🔍 Filtros Inteligentes</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Filtra por todas, pendientes o completadas
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">📊 Estadísticas</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Visualiza el total, pendientes y completadas en tiempo real
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">⏰ Timestamps</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Cada tarea registra fecha y hora de creación
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">✨ UX Moderna</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Interfaz intuitiva con animaciones y feedback visual
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tech Stack -->
+                    <div style="margin-top: 3rem; text-align: center;">
+                        <h3 style="margin-bottom: 1rem; color: var(--color-text);">Stack Tecnológico</h3>
+                        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                            <span style="background: var(--color-background-card); padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); font-size: 0.875rem;">
+                                JavaScript ES6+
+                            </span>
+                            <span style="background: var(--color-background-card); padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); font-size: 0.875rem;">
+                                LocalStorage API
+                            </span>
+                            <span style="background: var(--color-background-card); padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); font-size: 0.875rem;">
+                                CSS3 Animations
+                            </span>
+                            <span style="background: var(--color-background-card); padding: 0.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); font-size: 0.875rem;">
+                                Responsive Design
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ingeniero de Software Altagracia de Orituco. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="../js/projects/todo-app.js"></script>
+</body>
+</html>

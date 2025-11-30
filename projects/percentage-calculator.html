@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora de porcentajes online. Calcula porcentajes, aumentos, descuentos y diferencias porcentuales fácilmente.">
+    <meta name="keywords" content="calculadora porcentajes, calcular porcentaje, aumento porcentual, descuento, diferencia porcentual">
+    
+    <title>Calculadora de Porcentajes - Proyecto Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/projects.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <span class="logo-text">UI.</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                <li><a href="../about.html" class="nav-link">Sobre Mí</a></li>
+                <li><a href="../index.html#projects" class="nav-link">Proyectos</a></li>
+                <li><a href="../contact.html" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Page -->
+    <main class="project-page">
+        <!-- Project Hero -->
+        <section class="project-hero">
+            <div class="container">
+                <a href="../index.html#projects" class="back-button">
+                    ← Volver a Proyectos
+                </a>
+                
+                <h1 class="project-hero-title">
+                    Calculadora de <span class="gradient-text">Porcentajes</span>
+                </h1>
+                <p class="project-hero-description">
+                    Herramienta completa para calcular porcentajes, aumentos, descuentos y 
+                    diferencias porcentuales de manera rápida y sencilla.
+                </p>
+                
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <span class="meta-icon">💻</span>
+                        <span>JavaScript Vanilla</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">🎨</span>
+                        <span>CSS3</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">⚡</span>
+                        <span>Interactivo</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project App -->
+        <section class="project-app-container">
+            <div class="container">
+                <div class="app-wrapper">
+                    <div class="calculator">
+                        <!-- Display -->
+                        <div class="calculator-display">
+                            <div class="display-label">Resultado</div>
+                            <div class="display-value">0</div>
+                        </div>
+                        
+                        <!-- Tabs -->
+                        <div class="calculator-tabs">
+                            <button class="tab-button active" data-tab="calculate">
+                                Calcular %
+                            </button>
+                            <button class="tab-button" data-tab="increase">
+                                Aumentar %
+                            </button>
+                            <button class="tab-button" data-tab="decrease">
+                                Disminuir %
+                            </button>
+                            <button class="tab-button" data-tab="difference">
+                                Diferencia %
+                            </button>
+                        </div>
+                        
+                        <!-- Calculate Tab -->
+                        <div id="calculate-tab" class="calculator-content active">
+                            <form id="calc-form">
+                                <div class="calc-input-group">
+                                    <label for="calc-percentage" class="calc-label">
+                                        ¿Qué porcentaje?
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="calc-percentage" 
+                                        class="calc-input" 
+                                        placeholder="Ej: 15"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                
+                                <div class="calc-input-group">
+                                    <label for="calc-number" class="calc-label">
+                                        ¿De qué cantidad?
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="calc-number" 
+                                        class="calc-input" 
+                                        placeholder="Ej: 200"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                
+                                <button type="submit" class="calc-button">
+                                    Calcular
+                                </button>
+                                
+                                <div class="calc-result" style="display: none;">
+                                    <div class="result-label">Resultado</div>
+                                    <div class="result-value">0</div>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Increase Tab -->
+                        <div id="increase-tab" class="calculator-content">
+                            <form id="increase-form">
+                                <div class="calc-input-group">
+                                    <label for="increase-number" class="calc-label">
+                                        Cantidad inicial
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="increase-number" 
+                                        class="calc-input" 
+                                        placeholder="Ej: 100"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                
+                                <div class="calc-input-group">
+                                    <label for="increase-percentage" class="calc-label">
+                                        Porcentaje de aumento
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="increase-percentage" 
+                                        class="calc-input" 
+                                        placeholder="Ej: 20"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                
+                                <button type="submit" class="calc-button">
+                                    Calcular Aumento
+                                </button>
+                                
+                                <div class="calc-result" style="display: none;">
+                                    <div class="result-label">Resultado</div>
+                                    <div class="result-value">0</div>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Decrease Tab -->
+                        <div id="decrease-tab" class="calculator-content">
+                            <form id="decrease-form">
+                                <div class="calc-input-group">
+                                    <label for="decrease-number" class="calc-label">
+                                        Cantidad inicial
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="decrease-number" 
+                                        class="calc-input" 
+                                        placeholder="Ej: 100"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                
+                                <div class="calc-input-group">
+                                    <label for="decrease-percentage" class="calc-label">
+                                        Porcentaje de descuento
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="decrease-percentage" 
+                                        class="calc-input" 
+                                        placeholder="Ej: 15"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                
+                                <button type="submit" class="calc-button">
+                                    Calcular Descuento
+                                </button>
+                                
+                                <div class="calc-result" style="display: none;">
+                                    <div class="result-label">Resultado</div>
+                                    <div class="result-value">0</div>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Difference Tab -->
+                        <div id="difference-tab" class="calculator-content">
+                            <form id="diff-form">
+                                <div class="calc-input-group">
+                                    <label for="diff-number1" class="calc-label">
+                                        Valor inicial
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="diff-number1" 
+                                        class="calc-input" 
+                                        placeholder="Ej: 80"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                
+                                <div class="calc-input-group">
+                                    <label for="diff-number2" class="calc-label">
+                                        Valor final
+                                    </label>
+                                    <input 
+                                        type="number" 
+                                        id="diff-number2" 
+                                        class="calc-input" 
+                                        placeholder="Ej: 100"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                
+                                <button type="submit" class="calc-button">
+                                    Calcular Diferencia
+                                </button>
+                                
+                                <div class="calc-result" style="display: none;">
+                                    <div class="result-label">Resultado</div>
+                                    <div class="result-value">0</div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project Info -->
+                <div class="project-info" style="max-width: 800px; margin: 4rem auto 0;">
+                    <h2 style="text-align: center; margin-bottom: 2rem;">Características del Proyecto</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">⚡ Cálculo Rápido</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Resultados instantáneos con animaciones suaves
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">🎯 4 Modos</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Calcular, aumentar, disminuir y comparar porcentajes
+                            </p>
+                        </div>
+                        <div style="background: var(--color-background-card); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
+                            <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">✨ Validación</h3>
+                            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">
+                                Validación de inputs y mensajes de error claros
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ingeniero de Software Altagracia de Orituco. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/main.js"></script>
+    <script src="../js/projects/percentage-calculator.js"></script>
+</body>
+</html>

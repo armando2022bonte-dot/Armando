@@ -1,0 +1,617 @@
+/* ========================================
+   PROJECT PAGES STYLES
+   ======================================== */
+
+/* Project Page Layout */
+.project-page {
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+.project-hero {
+    padding: var(--spacing-3xl) 0;
+    background: linear-gradient(180deg, var(--color-background-light) 0%, var(--color-background) 100%);
+    text-align: center;
+}
+
+.project-hero-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: var(--spacing-md);
+}
+
+.project-hero-description {
+    font-size: 1.25rem;
+    max-width: 700px;
+    margin: 0 auto var(--spacing-xl);
+}
+
+.project-meta {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.meta-icon {
+    color: var(--color-primary);
+}
+
+/* Project App Container */
+.project-app-container {
+    padding: var(--spacing-2xl) 0;
+}
+
+.app-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--color-background-card);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Back Button */
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xl);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    transition: var(--transition-base);
+}
+
+.back-button:hover {
+    color: var(--color-primary);
+    transform: translateX(-5px);
+}
+
+/* ========================================
+   PERCENTAGE CALCULATOR
+   ======================================== */
+
+.calculator {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.calculator-display {
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+}
+
+.display-label {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.display-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    font-family: var(--font-primary);
+}
+
+.calculator-tabs {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xl);
+    background-color: var(--color-background);
+    padding: var(--spacing-xs);
+    border-radius: var(--radius-md);
+}
+
+.tab-button {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: var(--transition-base);
+}
+
+.tab-button.active {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    color: white;
+}
+
+.calculator-content {
+    display: none;
+}
+
+.calculator-content.active {
+    display: block;
+}
+
+.calc-input-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.calc-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text);
+}
+
+.calc-input {
+    width: 100%;
+    padding: var(--spacing-md);
+    background-color: var(--color-background);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: 1.125rem;
+    font-weight: 500;
+    transition: var(--transition-base);
+}
+
+.calc-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+}
+
+.calc-button {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+}
+
+.calc-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.calc-result {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background-color: var(--color-background);
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-primary);
+    text-align: center;
+}
+
+.result-label {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.result-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* ========================================
+   TETRIS GAME
+   ======================================== */
+
+.tetris-game {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.tetris-header {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.tetris-stat {
+    background-color: var(--color-background);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.tetris-container {
+    display: flex;
+    gap: var(--spacing-xl);
+    justify-content: center;
+}
+
+.game-board-wrapper {
+    position: relative;
+}
+
+.game-canvas {
+    border: 3px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-background);
+    box-shadow: var(--shadow-xl);
+}
+
+.game-over-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+}
+
+.game-over-overlay.active {
+    display: flex;
+}
+
+.game-over-text {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.game-side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.next-piece-container {
+    background-color: var(--color-background);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.next-piece-title {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.next-piece-canvas {
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    margin: 0 auto;
+}
+
+.game-controls {
+    background-color: var(--color-background);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+}
+
+.controls-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text);
+}
+
+.control-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-xs) 0;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+}
+
+.control-key {
+    background-color: var(--color-background-card);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    font-family: monospace;
+}
+
+.tetris-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+.game-button {
+    flex: 1;
+    padding: var(--spacing-md);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+}
+
+.game-button-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+}
+
+.game-button-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.game-button-secondary {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+}
+
+.game-button-secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* ========================================
+   TODO APP
+   ======================================== */
+
+.todo-app {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.todo-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.todo-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.todo-stat {
+    background-color: var(--color-background);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.todo-input-section {
+    background-color: var(--color-background);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.todo-form {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.todo-input {
+    flex: 1;
+    padding: var(--spacing-md);
+    background-color: var(--color-background-card);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: 1rem;
+}
+
+.todo-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.add-button {
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: white;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+}
+
+.add-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.todo-filters {
+    display: flex;
+    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+}
+
+.filter-button {
+    padding: var(--spacing-xs) var(--spacing-md);
+    background-color: var(--color-background-card);
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: var(--transition-base);
+}
+
+.filter-button.active {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    color: white;
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.todo-item {
+    background-color: var(--color-background);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    transition: var(--transition-base);
+}
+
+.todo-item:hover {
+    border-color: var(--color-primary);
+    transform: translateX(5px);
+}
+
+.todo-checkbox {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+}
+
+.todo-content {
+    flex: 1;
+}
+
+.todo-text {
+    font-size: 1.125rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xs);
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--color-text-secondary);
+}
+
+.todo-date {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.todo-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.todo-button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: var(--color-background-card);
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    transition: var(--transition-base);
+}
+
+.todo-button:hover {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-3xl);
+    color: var(--color-text-secondary);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+}
+
+.empty-text {
+    font-size: 1.25rem;
+}
+
+/* ========================================
+   RESPONSIVE - PROJECTS
+   ======================================== */
+
+@media (max-width: 768px) {
+    .project-meta {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+    
+    .tetris-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .game-side-panel {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .todo-form {
+        flex-direction: column;
+    }
+    
+    .add-button {
+        width: 100%;
+    }
+    
+    .todo-item {
+        flex-wrap: wrap;
+    }
+    
+    .todo-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-wrapper {
+        padding: var(--spacing-md);
+    }
+    
+    .display-value {
+        font-size: 2rem;
+    }
+    
+    .calculator-tabs {
+        flex-direction: column;
+    }
+    
+    .tetris-header {
+        grid-template-columns: 1fr;
+    }
+    
+    .todo-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-canvas {
+        max-width: 100%;
+        height: auto;
+    }
+}
